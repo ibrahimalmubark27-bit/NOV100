@@ -23,6 +23,7 @@
         "./src/*"
       ]
     },
+    "forceConsistentCasingInFileNames": true,
     "plugins": [
       {
         "name": "next"
