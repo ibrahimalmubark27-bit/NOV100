@@ -1,4 +1,5 @@
 import { db, databaseEnvVar, databaseSummary, isDatabaseConfigured } from "@/db";
+import { APP_NAME, APP_VERSION, BUILD_LABEL, DESIGN_ID } from "@/lib/version";
 import { sql } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +14,10 @@ export async function GET() {
     ok: true,
     service: "nov",
     option: "A",
+    app: APP_NAME,
+    version: APP_VERSION,
+    design: DESIGN_ID,
+    build: BUILD_LABEL,
     engines: { runtime: "nodejs", database: "postgresql", orm: "drizzle" },
     envVar: databaseEnvVar,
     connection: databaseSummary(),

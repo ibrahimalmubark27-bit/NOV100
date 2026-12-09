@@ -3,6 +3,7 @@ import { sql } from "drizzle-orm";
 import { db, databaseEnvVar, databaseSummary, isDatabaseConfigured } from "@/db";
 import { getAdminStats } from "@/lib/queries";
 import { formatQar } from "@/lib/format";
+import { APP_VERSION, BUILD_LABEL, DESIGN_ID } from "@/lib/version";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +44,12 @@ export default async function SetupPage() {
       <div>
         <p className="text-[10px] tracking-[0.24em] text-muted uppercase">Option A</p>
         <h1 className="mt-2 font-serif text-3xl text-ink">قاعدة البيانات والاتصال</h1>
-        <p className="mt-2 max-w-2xl text-sm text-ink/55">
+        <p className="mt-1 font-mono text-[10px] tracking-[0.08em] text-muted" dir="ltr">{BUILD_LABEL}</p>
+        <div className="mt-3 flex flex-wrap gap-2 text-[10px]" dir="ltr">
+          <span className="rounded bg-[#f3ede2] px-2 py-1 text-ink/60">design: {DESIGN_ID}</span>
+          <span className="rounded bg-[#f3ede2] px-2 py-1 text-ink/60">version: {APP_VERSION}</span>
+        </div>
+        <p className="mt-3 max-w-2xl text-sm text-ink/55">
           هذه نسخة Option A: متجر كامل + لوحة إدارة + PostgreSQL. تعمل الواجهة دائمًا، ويصبح الحفظ
           دائمًا بمجرد ربط قاعدة بيانات.
         </p>
